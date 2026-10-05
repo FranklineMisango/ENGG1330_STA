@@ -1,46 +1,22 @@
 import sys
 
-def locked_door(word, n, executed_commands):
-    cleaned_word = " ".join(word.lower().split())
+def locked_door(word, executed):
+    cmd = " ".join(word.lower().split())
     
-    output = []
-    if cleaned_word == "take key":
-        if "take key" in executed_commands:
-            output.append("ALREADY HAVE KEY")
-        else:
-            output.append("KEY TAKEN")
-            executed_commands.append("take key")
-
-    elif cleaned_word == "open door":
-        if "open door" in executed_commands:
-            output.append("ALREADY OPEN")
-        elif "take key" in executed_commands:
-            output.append("DOOR OPENED")
-            executed_commands.append("open door")
-        else:
-            output.append("LOCKED")
-
-    elif cleaned_word == "look":
-        if "open door" in executed_commands:
-            output.append("DOOR OPEN")
-        else:
-            output.append("DOOR LOCKED")
-
+    if cmd == "take key":
+        msg = "ALREADY HAVE KEY" if cmd in executed else "KEY TAKEN"
+    elif cmd == "open door":
+        msg = "ALREADY OPEN" if cmd in executed else ("DOOR OPENED" if "take key" in executed else "LOCKED")
+    elif cmd == "look":
+        msg = "DOOR OPEN" if "open door" in executed else "DOOR LOCKED"
     else:
-        output.append("UNKNOWN")
-            
-    return "\n".join(output)
+        msg = "UNKNOWN"
+        
+    if msg not in ("ALREADY HAVE KEY", "ALREADY OPEN", "LOCKED", "UNKNOWN", "DOOR LOCKED", "DOOR OPEN") or msg in ("KEY TAKEN", "DOOR OPENED"):
+        if cmd not in executed: executed.append(cmd)
+    return msg
 
-# Read inputs
-n = int(input())
 lines = sys.stdin.read().splitlines()
-
-# Keep track of executed commands outside the loop
 executed_commands = []
-
-# Process exactly n command lines
-for i in range(n):
-    if i < len(lines):
-        word = lines[i]
-        result = locked_door(word, n, executed_commands)
-        print(result)
+for word in lines[:int(lines[0]) if lines else 0]:
+    print(locked_door(word, executed_commands))
