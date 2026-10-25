@@ -1,0 +1,10 @@
+5
+wood
+key
+wood
+stone
+wood
+3
+wood
+stone
+wood
