@@ -3,15 +3,11 @@
 # Name:
 # Student ID:
 
-def ordered_report(readings: list) -> list:
-    final_list = sorted(readings, key=None, reverse=False)
-    return final_list
+def cut_cable(total_length: int, piece_length: int):
+    full = total_length // piece_length
+    remainder = total_length % piece_length
+    return (full, remainder)
 
-n = int(input())
-readings = []
-for i in range(n):
-    readings.append(int(input()))
-report = ordered_report(readings)
-print(readings)
-print(report)
-print(report is readings)
+total_length = int(input())
+piece_length = int(input())
+print(cut_cable(total_length, piece_length))
